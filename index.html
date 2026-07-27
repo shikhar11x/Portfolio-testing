@@ -26,6 +26,11 @@
             --purple: #a78bfa;
             --mono: 'JetBrains Mono', monospace;
             --sans: 'Space Grotesk', sans-serif;
+            /* Design tokens */
+            --r-lg: 16px;
+            --r-sm: 8px;
+            --t: 0.22s ease;
+            --gsm: 0 0 30px rgba(56, 189, 248, 0.4), 0 0 60px rgba(56, 189, 248, 0.15);
         }
 
         * {
@@ -743,6 +748,16 @@
         /* ══════════════════════════════════════════════
            PROJECTS — FUTURISTIC MISSION CONTROL DECK
         ══════════════════════════════════════════════ */
+        @keyframes coreRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
         .projects-section {
             --cyan: #54c5f8;
             --cyan2: #7dd3fc;
@@ -751,6 +766,81 @@
             overflow: hidden;
             padding: 80px 0 100px;
             min-height: 850px;
+        }
+
+        /* Mission header styles */
+        .mission-header {
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .mission-chip {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(56, 189, 248, 0.06);
+            padding: 5px 14px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .mission-title {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .mission-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .reveal:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        /* Tech chips inside briefing */
+        .ip-chip {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            color: rgba(56, 189, 248, 0.75);
+            background: rgba(56, 189, 248, 0.06);
+            margin: 2px 3px 2px 0;
+        }
+
+        /* Browser dot colours */
+        .mk-dot-r {
+            background: #ff5f57;
+        }
+
+        .mk-dot-y {
+            background: #febc2e;
+        }
+
+        .mk-dot-g {
+            background: #28c840;
         }
 
         #missionControlCanvas {
@@ -773,6 +863,10 @@
             grid-template-columns: 350px 1fr;
             gap: 28px;
             margin-top: 40px;
+        }
+
+        .mobile-projects-list {
+            display: none;
         }
 
         /* Left column - Mission Directory */
@@ -938,6 +1032,7 @@
             flex-direction: column;
             position: relative;
             min-height: 680px;
+            min-width: 0;
         }
 
         /* Corner HUD brackets */
@@ -1006,6 +1101,7 @@
             gap: 40px;
             flex: 1;
             align-items: center;
+            min-width: 0;
         }
 
         .briefing-info {
@@ -1015,6 +1111,7 @@
             flex-direction: column;
             height: 100%;
             justify-content: center;
+            min-width: 0;
         }
 
         .briefing-title {
@@ -1112,6 +1209,7 @@
             position: relative;
             min-height: 440px;
             overflow: visible;
+            min-width: 0;
         }
 
         .mockup-stage {
@@ -1140,11 +1238,16 @@
             width: 180px;
             height: 378px;
             background: linear-gradient(145deg, #0d1220 0%, #060912 100%);
-            border-radius: 30px;
-            border: 1.8px solid rgba(56, 189, 248, 0.2);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            border: 1.8px solid rgba(84, 197, 248, 0.4);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             position: relative;
             overflow: hidden;
+        }
+
+        .viewer-phone.viewer-phone-sm {
+            width: 120px;
+            height: 252px;
         }
 
         .viewer-phone::before {
@@ -1153,26 +1256,41 @@
             top: 8px;
             left: 50%;
             transform: translateX(-50%);
-            width: 52px;
-            height: 5px;
+            width: 48px;
+            height: 4px;
             background: rgba(0, 0, 0, 0.65);
-            border-radius: 10px;
+            border-radius: 6px;
             z-index: 10;
         }
 
         .viewer-phone-scr {
             position: absolute;
-            inset: 4px;
-            border-radius: 26px;
+            inset: 3px;
+            border-radius: 14px;
             overflow: hidden;
-            background: #000;
+            background: #0a0e1a;
         }
 
         .viewer-phone-scr img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
+        }
+
+        .preview-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: rgba(84, 197, 248, 0.4);
+            background: rgba(84, 197, 248, 0.04);
         }
 
         .viewer-browser {
@@ -1180,8 +1298,8 @@
             height: 226px;
             background: linear-gradient(145deg, #0d1220 0%, #060912 100%);
             border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.18);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(84, 197, 248, 0.35);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.05);
             position: relative;
             overflow: hidden;
             display: flex;
@@ -1229,13 +1347,16 @@
         .viewer-browser-scr {
             flex: 1;
             overflow: hidden;
-            background: #000;
+            background: #0a0e1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .viewer-browser-scr img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
         }
 
@@ -1525,23 +1646,23 @@
         .m-phone {
             width: 220px;
             background: #0d0d14;
-            border-radius: 36px;
+            border-radius: 22px;
             border: 1.5px solid rgba(255, 255, 255, 0.1);
             overflow: hidden;
-            box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.4), 0 30px 60px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.4), 0 30px 60px rgba(0, 0, 0, 0.7);
             position: relative
         }
 
         .m-phone::before {
             content: '';
             position: absolute;
-            top: 12px;
+            top: 10px;
             left: 50%;
             transform: translateX(-50%);
-            width: 72px;
-            height: 5px;
+            width: 60px;
+            height: 4px;
             background: rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
+            border-radius: 6px;
             z-index: 10
         }
 
@@ -1549,13 +1670,14 @@
             width: 100%;
             aspect-ratio: 9/19.5;
             position: relative;
-            overflow: hidden
+            overflow: hidden;
+            background: #000;
         }
 
         .m-screen img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block
         }
 
@@ -1585,9 +1707,9 @@
         .m-web-img {
             width: 100%;
             display: block;
-            max-height: 240px;
+            max-height: 260px;
             object-fit: contain;
-            background: #0d0d14
+            background: #090d18;
         }
 
         .m-controls {
@@ -1839,6 +1961,11 @@
             .proj-grid {
                 grid-template-columns: repeat(3, 1fr)
             }
+
+            .mission-control-deck {
+                grid-template-columns: 300px 1fr;
+                gap: 20px
+            }
         }
 
         @media(max-width:860px) {
@@ -1856,6 +1983,75 @@
                 margin-top: 36px;
                 margin-bottom: 8px;
                 width: 100%
+            }
+
+            /* Projects — stack vertically on tablet */
+            .mission-control-deck {
+                grid-template-columns: 1fr;
+                gap: 20px
+            }
+
+            .mission-directory-panel {
+                max-height: 300px;
+            }
+
+            .mission-list {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 8px;
+                padding-bottom: 6px;
+            }
+
+            .mission-item {
+                min-width: 160px;
+                flex-shrink: 0;
+                margin-bottom: 0;
+            }
+
+            .console-body {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                overflow-x: hidden;
+            }
+
+            .console-panel {
+                min-height: unset;
+                padding: 22px 18px;
+            }
+
+            .briefing-info {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .device-stage {
+                min-height: 240px;
+                order: -1;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .viewer-browser {
+                width: 100%;
+                max-width: 380px;
+                height: 200px;
+            }
+
+            .viewer-phone {
+                width: 150px;
+                height: 316px;
+            }
+
+            .viewer-phone.viewer-phone-sm {
+                width: 100px;
+                height: 210px;
+            }
+
+            .mission-title {
+                font-size: 28px
             }
 
             .proj-grid {
@@ -1901,13 +2097,23 @@
             }
 
             nav {
+                flex-direction: column;
+                gap: 8px;
                 padding: 10px 14px;
                 margin-bottom: 20px;
                 top: 10px
             }
 
             .nav-links {
-                display: none
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 4px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+                padding: 4px 8px;
             }
 
             h1.name {
@@ -1940,6 +2146,115 @@
 
             .stat-label {
                 font-size: 9px
+            }
+
+            /* Projects mobile */
+            .projects-section {
+                padding: 40px 0 60px;
+                min-height: unset;
+            }
+
+            .mission-control-deck {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-directory-panel {
+                max-height: 140px;
+                padding: 14px 12px;
+            }
+
+            .mission-list {
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 8px;
+                padding-bottom: 4px;
+            }
+
+            .mission-item {
+                min-width: 140px;
+                flex-shrink: 0;
+                margin-bottom: 0;
+                padding: 10px 12px;
+            }
+
+            .console-panel {
+                padding: 16px 14px;
+                min-height: unset;
+            }
+
+            .console-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                overflow-x: hidden;
+            }
+
+            .briefing-info,
+            .briefing-actions,
+            .ip-chips,
+            .device-stage {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .brief-btn {
+                box-sizing: border-box;
+                white-space: normal;
+            }
+
+            .device-stage {
+                min-height: 240px;
+            }
+
+            .viewer-phone {
+                width: 130px;
+                height: 274px;
+            }
+
+            .viewer-phone.viewer-phone-sm {
+                width: 90px;
+                height: 190px;
+            }
+
+            .viewer-browser {
+                width: 100%;
+                max-width: 320px;
+                height: 180px;
+            }
+
+            .briefing-title {
+                font-size: 20px;
+            }
+
+            .briefing-meta-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .ip-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px !important;
+            }
+
+            .ip-chip {
+                font-size: 9.5px;
+                padding: 4px 8px;
+                margin: 0 !important;
+            }
+
+            .briefing-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .brief-btn {
+                width: 100%;
+                padding: 12px 16px;
+            }
+
+            .mission-title {
+                font-size: 22px;
             }
 
             .proj-grid {
@@ -1984,6 +2299,137 @@
             }
         }
 
+        /* ═══════════════════════════════════════════════
+           PHONE-ONLY PROJECT CARDS
+           Below 700px we swap the desktop "Mission Control"
+           dashboard for a simple, guaranteed-responsive
+           vertical stack of cards — one per project.
+        ═══════════════════════════════════════════════ */
+        @media(max-width:700px) {
+            .mission-control-deck {
+                display: none;
+            }
+
+            .mobile-projects-list {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                margin-top: 32px;
+            }
+
+            .mp-card {
+                background: rgba(5, 7, 13, 0.7);
+                border: 1px solid rgba(56, 189, 248, 0.16);
+                border-radius: 16px;
+                padding: 18px;
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+            }
+
+            .mp-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+
+            .mp-num {
+                font-family: var(--mono);
+                font-size: 9px;
+                letter-spacing: 2px;
+                color: var(--dim);
+            }
+
+            .mp-title {
+                font-size: 19px;
+                font-weight: 700;
+                color: #fff;
+                letter-spacing: -0.4px;
+                margin-bottom: 8px;
+            }
+
+            .mp-desc {
+                font-size: 12.5px;
+                line-height: 1.65;
+                color: var(--muted);
+                font-weight: 300;
+                margin-bottom: 14px;
+            }
+
+            .mp-meta {
+                display: flex;
+                gap: 16px;
+                margin-bottom: 14px;
+                flex-wrap: wrap;
+            }
+
+            .mp-meta-item .brief-meta-label {
+                font-family: var(--mono);
+                font-size: 8px;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: var(--dim);
+                margin-bottom: 3px;
+            }
+
+            .mp-meta-item .brief-meta-value {
+                font-size: 11.5px;
+                font-weight: 500;
+                color: var(--text);
+            }
+
+            .mp-shots {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .mp-shot {
+                flex: 1;
+                height: 170px;
+                border-radius: 10px;
+                overflow: hidden;
+                background: #0a0e1a;
+                border: 1px solid rgba(84, 197, 248, 0.18);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                min-width: 0;
+            }
+
+            .mp-shot img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+            }
+
+            .mp-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 16px;
+            }
+
+            .mp-chips .ip-chip {
+                font-size: 9.5px;
+                padding: 4px 8px;
+                margin: 0;
+            }
+
+            .mp-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .mp-actions .brief-btn {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
         @media(max-width:380px) {
             h1.name {
                 font-size: 38px;
@@ -2000,6 +2446,86 @@
 
             .stat-item:last-child {
                 grid-column: span 2
+            }
+        }
+
+        /* Dual Mockup Container & Modal Dual View Responsive Rules */
+        .dual-mockup-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .modal-dual-wrap {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .dual-mockup-container {
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 16px !important;
+            }
+
+            .dual-mockup-container>div {
+                width: 100% !important;
+                max-width: 280px !important;
+                flex: none !important;
+                text-align: center;
+            }
+
+            .dual-mockup-container .viewer-phone {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-overlay {
+                padding: 12px;
+            }
+
+            .modal {
+                max-height: 95vh;
+            }
+
+            .m-phone-wrap {
+                padding: 16px 16px 0;
+            }
+
+            .m-phone {
+                width: 170px;
+            }
+
+            .m-web-wrap {
+                margin: 16px 16px 0;
+            }
+
+            .m-info {
+                padding: 16px;
+            }
+
+            .m-title {
+                font-size: 18px;
+            }
+
+            .m-desc {
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            .modal-dual-wrap {
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 16px !important;
+                padding: 12px 12px 0 !important;
+            }
+
+            .modal-dual-wrap>div {
+                width: 100% !important;
+                flex: none !important;
             }
         }
     </style>
@@ -2146,6 +2672,11 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Mobile-only: simple stacked project cards (shown instead of the deck above on phones) -->
+                <div class="mobile-projects-list" id="mobileProjectsList">
+                    <!-- Rendered by JS -->
+                </div>
             </div>
         </div>
 
@@ -2251,8 +2782,9 @@
                             <span
                                 style="width:8px;height:8px;border-radius:50%;background:#28c840;display:inline-block"></span>
                         </div>
-                        <img id="mDualWebImg" style="width:100%;display:block;max-height:200px;object-fit:cover" src=""
-                            alt="">
+                        <img id="mDualWebImg"
+                            style="width:100%;display:block;max-height:200px;object-fit:contain;background:#090d18"
+                            src="" alt="">
                     </div>
                 </div>
                 <div style="flex:0.9">
@@ -2260,11 +2792,12 @@
                         style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(84,197,248,0.5);letter-spacing:2px;text-align:center;margin-bottom:6px">
                         MOBILE</div>
                     <div
-                        style="background:#0d0d14;border-radius:28px;border:1.5px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 0 0 5px rgba(0,0,0,0.4);position:relative">
+                        style="background:#0d0d14;border-radius:18px;border:1.5px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 0 0 5px rgba(0,0,0,0.4);position:relative">
                         <div
                             style="position:absolute;top:9px;left:50%;transform:translateX(-50%);width:50px;height:4px;background:rgba(255,255,255,0.08);border-radius:10px;z-index:10">
                         </div>
-                        <img id="mDualMobImg" style="width:100%;display:block;aspect-ratio:9/19.5;object-fit:cover"
+                        <img id="mDualMobImg"
+                            style="width:100%;display:block;aspect-ratio:9/19.5;object-fit:contain;background:#000"
                             src="" alt="">
                     </div>
                 </div>
@@ -2704,13 +3237,12 @@
                     }
                 }
                 if (hitIdx >= 0) {
-                    var card = document.querySelector('.pcard[data-idx="' + hitIdx + '"]');
-                    if (card) {
-                        var lbl = document.getElementById('hpLabel');
-                        if (lbl) lbl.textContent = '→ ' + card.dataset.title;
-                        flashIcon(hitIdx);
-                        setTimeout(function () { openM(card); }, 120);
-                    }
+                    var lbl = document.getElementById('hpLabel');
+                    if (lbl) lbl.textContent = '→ ' + appData[hitIdx].label;
+                    flashIcon(hitIdx);
+                    setTimeout(function () {
+                        if (window.openProjectDetails) window.openProjectDetails(hitIdx);
+                    }, 120);
                     return;
                 }
 
@@ -2895,24 +3427,190 @@
         ═══════════════════════════════════════════════ */
         (function () {
             var PD = [
-                { idx: 0, num: "01", type: "app", platform: "Android & Web", status: "Active", title: "CodeLink", desc: "Real-time collaborative Flutter Web app. Multi-language execution, QR sharing, Socket.io backend.", tags: ["Flutter Web", "Android", "Node.js", "Socket.io"], preview: ["preview/codelink/android1.png", "preview/codelink/android2.png", "preview/codelink/web1.png", "preview/codelink/web2.png"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-codeLink", primary: true }, { label: "Live Demo", url: "https://codelink-11x.vercel.app", primary: false }] },
-                { idx: 1, num: "02", type: "web", platform: "Web Dashboard", status: "Operational", title: "AdStacks Dashboard", desc: "Modern responsive Flutter Dashboard for office management. Analytics charts, employee management, attendance tracking.", tags: ["Flutter Web", "fl_chart", "Responsive UI"], preview: ["preview/dashboard/web1.png", "preview/dashboard/web2.png", "preview/dashboard/mob1.jpg", "preview/dashboard/mob2.jpg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/adStacks_Dashboard", primary: true }, { label: "Live Demo", url: "https://ad-stacks-dashboard-shikhar11x.vercel.app/", primary: false }] },
-                { idx: 2, num: "03", type: "app", platform: "Android", status: "Stable", title: "Vanguard Safety", desc: "Personal safety MVP — SOS emergency alerts, GPS capture, incident reporting, OTP auth, Firebase Firestore admin panel.", tags: ["Flutter", "Firebase", "GetX", "GPS"], preview: ["preview/mvp/home.jpeg", "preview/mvp/sos.jpeg", "preview/mvp/gps.jpeg", "preview/mvp/incident.jpeg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-Vanguard-Safety", primary: true }] },
-                { idx: 3, num: "04", type: "app", platform: "Android", status: "Operational", title: "Task Manager", desc: "Full-stack Task Manager with Firebase Auth, real-time Firestore sync, and REST API motivational quotes.", tags: ["Flutter", "Firebase", "Firestore", "REST API"], preview: ["preview/task/1.jpeg", "preview/task/2.jpeg", "preview/task/3.jpeg", "preview/task/4.jpeg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/flutter-Task-Manager-App", primary: true }] },
-                { idx: 4, num: "05", type: "app", platform: "Android", status: "Stable", title: "LingoBreeze", desc: "Vocabulary learning app backed by Node.js + Express REST API with Firebase Firestore and Clean Architecture.", tags: ["Flutter", "Provider", "Node.js", "Firestore"], preview: ["preview/lingo/1.jpg", "preview/lingo/2.jpg", "preview/lingo/3.jpg", "preview/lingo/4.jpg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/lingbreeze", primary: true }] },
-                { idx: 5, num: "06", type: "app", platform: "Android", status: "Active", title: "HackerNews Reader", desc: "Hacker News reader with terminal-style neon green dark UI and shimmer loading animations.", tags: ["Flutter", "REST API", "Shimmer"], preview: ["preview/hackerNewsReader/1.jpeg", "preview/hackerNewsReader/2.jpeg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-HackerNews-Reader", primary: true }] },
-                { idx: 6, num: "07", type: "app", platform: "Android", status: "Completed", title: "Todo App", desc: "Clean minimal Todo app with dark glass UI, priority levels, and persistent Hive local storage.", tags: ["Flutter", "Hive", "Animation"], preview: ["preview/todomain.jpeg", "preview/todo1.jpeg", "preview/todo2.jpeg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-TodoApp", primary: true }] },
-                { idx: 7, num: "08", type: "app", platform: "Android & Web", status: "Completed", title: "Dice App", desc: "Flutter dice app with smooth roll animations, Provider state management and fully responsive UI.", tags: ["Flutter", "Provider", "Animation"], preview: ["preview/dice.jpeg"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-Dice", primary: true }] },
-                { idx: 8, num: "09", type: "web", platform: "IoT / Web", status: "Operational", title: "Smart Classroom IoT", desc: "IoT classroom monitoring — temperature, humidity, CO2, occupancy with live web dashboard and alert thresholds.", tags: ["IoT", "Arduino", "Firebase", "Charts"], preview: ["preview/iot/1.png", "preview/iot/2.png"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/IoT-Based-Smart-Classroom-Environment-Monitoring-System-6th-SEM", primary: true }] },
-                { idx: 9, num: "10", type: "web", platform: "Web", status: "Stable", title: "CodeIn Platform", desc: "Web-based coding interview simulator with DSA question bank, per-question timers, and performance tracking.", tags: ["JavaScript", "DSA", "Timer"], preview: ["preview/codein/codein1.png", "preview/codein/codein2.png", "preview/codein/codein3.png"], links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/VirtualCodingInterviewPlatform", primary: true }] },
-                { idx: 10, num: "11", type: "app", platform: "Design / Mobile", status: "Figma", title: "Metro Redesign", desc: "Complete UI/UX redesign concept for the Delhi Metro app in Figma — cleaner navigation and premium UX.", tags: ["Figma", "UI/UX", "Design"], preview: ["preview/metro/1.jpg", "preview/metro/2.jpg", "preview/metro/3.jpg"], links: [{ label: "Open Figma ↗", url: "https://www.figma.com/design/RhKKiHmRMf2muWZUPr02Qm/TEAM-BlaZeSTACK?t=RP1i8ui770MlzzaW-1", primary: true }] },
-                { idx: 11, num: "12", type: "web", platform: "Web", status: "Operational", title: "QueryForge", desc: "Browser-based SQL interview prep with 41 questions, built-in SQLite execution, hints, and scoring system.", tags: ["JavaScript", "SQLite", "SQL"], preview: ["preview/queryforge/1.png", "preview/queryforge/2.png", "preview/queryforge/3.png"], links: [{ label: "Live Demo ↗", url: "https://queryforge.vercel.app", primary: true }] }
+                {
+                    idx: 0, num: "01", type: "dual", platform: "Android & Web", status: "Active",
+                    title: "CodeLink",
+                    desc: "Real-time collaborative Flutter Web app. Multi-language execution, QR sharing, Socket.io backend.",
+                    tags: ["Flutter Web", "Android", "Node.js", "Socket.io"],
+                    preview: ["preview/codelink/mob1.jpeg", "preview/codelink/mob2.jpeg", "preview/codelink/mob3.jpeg", "preview/codelink/mob5.jpeg", "preview/codelink/web1.png", "preview/codelink/web2.png", "preview/codelink/web3.png", "preview/codelink/web4.png", "preview/codelink/web5.png", "preview/codelink/web6.png",],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-codeLink", primary: true }, { label: "Live Demo", url: "https://codelink-11x.vercel.app", primary: false }]
+                },
+                {
+                    idx: 1, num: "02", type: "dual", platform: "Web Dashboard", status: "Operational",
+                    title: "AdStacks Dashboard",
+                    desc: "Modern responsive Flutter Dashboard for office management. Analytics charts, employee management, attendance tracking.",
+                    tags: ["Flutter Web", "fl_chart", "Responsive UI"],
+                    preview: ["preview/Dashboard/mob4.jpg", "preview/Dashboard/mob5.jpg", "preview/Dashboard/mob6.jpg", "preview/Dashboard/mob7.jpg", "preview/Dashboard/mob8.jpg", "preview/Dashboard/mob9.jpg", "preview/Dashboard/mob10.jpg", "preview/Dashboard/web6.png", "preview/Dashboard/web8.png", "preview/Dashboard/web11.png"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/adStacks_Dashboard", primary: true }, { label: "Live Demo", url: "https://ad-stacks-dashboard-shikhar11x.vercel.app/", primary: false }]
+                },
+                {
+                    idx: 2, num: "03", type: "app", platform: "Android", status: "Stable",
+                    title: "Vanguard Safety",
+                    desc: "Personal safety MVP — SOS emergency alerts, GPS capture, incident reporting, OTP auth, Firebase Firestore admin panel.",
+                    tags: ["Flutter", "Firebase", "GetX", "GPS"],
+                    preview: ["preview/mvp/home.jpeg", "preview/mvp/sos.jpeg", "preview/mvp/gps.jpeg", "preview/mvp/incident.jpeg", "preview/mvp/incident2.jpeg", "preview/mvp/login.jpeg", "preview/mvp/otp.jpeg", "preview/mvp/admin1.jpeg", "preview/mvp/admin2.jpeg"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-Vanguard-Safety", primary: true }]
+                },
+                {
+                    idx: 3, num: "04", type: "app", platform: "Android", status: "Operational",
+                    title: "Task Manager",
+                    desc: "Full-stack Task Manager with Firebase Auth, real-time Firestore sync, and REST API motivational quotes.",
+                    tags: ["Flutter", "Firebase", "Firestore", "REST API"],
+                    preview: ["preview/task/1.jpeg", "preview/task/2.jpeg", "preview/task/3.jpeg", "preview/task/4.jpeg"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/flutter-Task-Manager-App", primary: true }]
+                },
+                {
+                    idx: 4, num: "05", type: "app", platform: "Android", status: "Stable",
+                    title: "LingoBreeze",
+                    desc: "Vocabulary learning app backed by Node.js + Express REST API with Firebase Firestore and Clean Architecture.",
+                    tags: ["Flutter", "Provider", "Node.js", "Firestore"],
+                    preview: ["preview/lingo/1.jpg", "preview/lingo/2.jpg", "preview/lingo/3.jpg", "preview/lingo/4.jpg"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/lingbreeze", primary: true }]
+                },
+                {
+                    idx: 5, num: "06", type: "app", platform: "Android", status: "Active",
+                    title: "HackerNews Reader",
+                    desc: "Hacker News reader with terminal-style neon green dark UI and shimmer loading animations.",
+                    tags: ["Flutter", "REST API", "Shimmer"],
+                    preview: ["preview/hackerNewsReader/1.jpeg", "preview/hackerNewsReader/2.jpeg"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-HackerNews-Reader", primary: true }]
+                },
+                {
+                    idx: 6, num: "07", type: "app", platform: "Android", status: "Completed",
+                    title: "Todo App",
+                    desc: "Clean minimal Todo app with dark glass UI, priority levels, and persistent Hive local storage.",
+                    tags: ["Flutter", "Hive", "Animation"],
+                    preview: ["preview/todomain.jpeg", "preview/todo1.jpeg", "preview/todo2.jpeg", "preview/todo3.jpeg"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-TodoApp", primary: true }]
+                },
+                {
+                    idx: 7, num: "08", type: "app", platform: "Android & Web", status: "Completed",
+                    title: "Dice App",
+                    desc: "Flutter dice app with smooth roll animations, Provider state management and fully responsive UI.",
+                    tags: ["Flutter", "Provider", "Animation"],
+                    preview: ["preview/dice.jpeg"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/Flutter-Dice", primary: true }]
+                },
+                {
+                    idx: 8, num: "09", type: "web", platform: "IoT / Web", status: "Operational",
+                    title: "Smart Classroom IoT",
+                    desc: "IoT classroom monitoring — temperature, humidity, CO2, occupancy with live web dashboard and alert thresholds.",
+                    tags: ["IoT", "Arduino", "Firebase", "Charts"],
+                    preview: ["preview/iot/1.png", "preview/iot/2.png"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/IoT-Based-Smart-Classroom-Environment-Monitoring-System-6th-SEM", primary: true }]
+                },
+                {
+                    idx: 9, num: "10", type: "web", platform: "Web", status: "Stable",
+                    title: "CodeIn Platform",
+                    desc: "Web-based coding interview simulator with DSA question bank, per-question timers, and performance tracking.",
+                    tags: ["JavaScript", "DSA", "Timer"],
+                    preview: ["preview/codein/codein1.png", "preview/codein/codein2.png", "preview/codein/codein3.png", "preview/codein/codein4.png", "preview/codein/codein5.png"],
+                    links: [{ label: "GitHub ↗", url: "https://github.com/shikhar11x/VirtualCodingInterviewPlatform", primary: true }]
+                },
+                {
+                    idx: 10, num: "11", type: "app", platform: "Design / Mobile", status: "Figma",
+                    title: "Metro Redesign",
+                    desc: "Complete UI/UX redesign concept for the Delhi Metro app in Figma — cleaner navigation and premium UX.",
+                    tags: ["Figma", "UI/UX", "Design"],
+                    preview: ["preview/metro/1.jpg", "preview/metro/2.jpg", "preview/metro/3.jpg", "preview/metro/4.jpg", "preview/metro/5.jpg"],
+                    links: [{ label: "Open Figma ↗", url: "https://www.figma.com/design/RhKKiHmRMf2muWZUPr02Qm/TEAM-BlaZeSTACK?t=RP1i8ui770MlzzaW-1", primary: true }]
+                },
+                {
+                    idx: 11, num: "12", type: "web", platform: "Web", status: "Operational",
+                    title: "QueryForge",
+                    desc: "Browser-based SQL interview prep with 41 questions, built-in SQLite execution, hints, and scoring system.",
+                    tags: ["JavaScript", "SQLite", "SQL"],
+                    preview: ["preview/sql/sql-1.png", "preview/sql/sql-2.png", "preview/sql/sql-3.png"],
+                    links: [{ label: "Live Demo ↗", url: "https://queryforge.vercel.app", primary: true }]
+                }
             ];
 
             var listContainer = document.getElementById('missionList');
             var stage = document.getElementById('mockupStage');
             var brief = document.getElementById('briefingInfo');
             if (!listContainer || !stage || !brief) return;
+
+            /* Reusable opener so the 3D phone (and anything else) can trigger the project modal by index */
+            function openProjectModal(idx) {
+                var p = PD[idx];
+                if (!p) return;
+                var fakeEl = document.createElement('div');
+                fakeEl.dataset.type = p.type;
+                fakeEl.dataset.num = p.num;
+                fakeEl.dataset.title = p.title;
+                fakeEl.dataset.desc = p.desc;
+                fakeEl.dataset.tags = p.tags.join(',');
+                fakeEl.dataset.preview = p.preview.join(',');
+                fakeEl.dataset.links = JSON.stringify(p.links);
+                if (window.openM) window.openM(fakeEl);
+            }
+            window.openProjectDetails = openProjectModal;
+
+            /* ── PHONE-ONLY: simple stacked cards (title + desc + chips + screenshots + links) ── */
+            function attachImgFallback(img) {
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.style.display = 'none';
+                    var ph = document.createElement('div');
+                    ph.className = 'preview-fallback';
+                    ph.textContent = '📱 PREVIEW UNAVAILABLE';
+                    this.parentNode.appendChild(ph);
+                };
+            }
+
+            function renderMobileProjects() {
+                var mobList = document.getElementById('mobileProjectsList');
+                if (!mobList) return;
+                mobList.innerHTML = '';
+
+                PD.forEach(function (p, idx) {
+                    var card = document.createElement('div');
+                    card.className = 'mp-card';
+
+                    var chips = p.tags.map(function (t) { return '<span class="ip-chip">' + t + '</span>'; }).join('');
+                    var actions = p.links.map(function (l) {
+                        return '<a href="' + l.url + '" target="_blank" rel="noopener" class="brief-btn ' + (l.primary ? 'brief-btn-primary' : 'brief-btn-ghost') + '">' + l.label + '</a>';
+                    }).join('') + '<button type="button" class="brief-btn brief-btn-ghost mp-full-btn">⚡ FULL BRIEFING</button>';
+
+                    var shotsHtml = '';
+                    if (p.type === 'dual') {
+                        var validPreviews = p.preview.filter(Boolean);
+                        var webImg = validPreviews.find(function (s) { return s.toLowerCase().indexOf('web') !== -1; }) || validPreviews[0];
+                        var mobImg = validPreviews.find(function (s) { return s.toLowerCase().indexOf('mob') !== -1 || s.toLowerCase().indexOf('.jpeg') !== -1 || s.toLowerCase().indexOf('.jpg') !== -1; }) || validPreviews[validPreviews.length - 1];
+                        shotsHtml = '<div class="mp-shots">' +
+                            '<div class="mp-shot" data-shot="0"><img src="' + webImg + '" alt=""></div>' +
+                            '<div class="mp-shot" data-shot="1"><img src="' + mobImg + '" alt=""></div>' +
+                            '</div>';
+                    } else {
+                        shotsHtml = '<div class="mp-shots">' +
+                            '<div class="mp-shot" data-shot="0" style="flex:1"><img src="' + p.preview[0] + '" alt=""></div>' +
+                            '</div>';
+                    }
+
+                    card.innerHTML =
+                        '<div class="mp-top">' +
+                        '<span class="mp-num">MSN_' + p.num + '</span>' +
+                        '<span class="mi-status-badge ' + p.status.toLowerCase() + '">' + p.status + '</span>' +
+                        '</div>' +
+                        '<h3 class="mp-title">' + p.title + '</h3>' +
+                        '<p class="mp-desc">' + p.desc + '</p>' +
+                        shotsHtml +
+                        '<div class="mp-meta">' +
+                        '<div class="mp-meta-item"><div class="brief-meta-label">TARGET</div><div class="brief-meta-value">' + p.platform + '</div></div>' +
+                        '</div>' +
+                        '<div class="mp-chips">' + chips + '</div>' +
+                        '<div class="mp-actions">' + actions + '</div>';
+
+                    card.querySelectorAll('.mp-shot img').forEach(attachImgFallback);
+                    card.querySelectorAll('.mp-shot').forEach(function (shotEl) {
+                        shotEl.addEventListener('click', function () { openProjectModal(idx); });
+                    });
+                    card.querySelector('.mp-full-btn').addEventListener('click', function () { openProjectModal(idx); });
+
+                    mobList.appendChild(card);
+                });
+            }
+            renderMobileProjects();
 
             // Populates left directory list
             listContainer.innerHTML = '';
@@ -2978,49 +3676,67 @@
 
                     // Connect button to global openM
                     document.getElementById('briefDetailsBtn').onclick = function () {
-                        var fakeEl = document.createElement('div');
-                        fakeEl.dataset.type = p.type;
-                        fakeEl.dataset.num = p.num;
-                        fakeEl.dataset.title = p.title;
-                        fakeEl.dataset.desc = p.desc;
-                        fakeEl.dataset.tags = p.tags.join(',');
-                        fakeEl.dataset.preview = p.preview.join(',');
-                        fakeEl.dataset.links = JSON.stringify(p.links);
-                        if (window.openM) window.openM(fakeEl);
+                        openProjectModal(idx);
                     };
 
-                    // Render mockup device frames (browser or smartphone)
-                    var isWeb = (p.type === 'web' || p.type === 'iot');
-                    if (isWeb) {
+                    // Render mockup device frames (browser or smartphone or dual)
+                    var isWeb = (p.type === 'web');
+                    var isDual = (p.type === 'dual');
+
+                    if (isDual) {
+                        // Find first web and first mobile image
+                        var validPreviews2 = p.preview.filter(Boolean);
+                        var webImg = validPreviews2.find(function (s) { return s.toLowerCase().indexOf('web') !== -1; }) || validPreviews2[0];
+                        var mobImg = validPreviews2.find(function (s) { return s.toLowerCase().indexOf('mob') !== -1 || s.toLowerCase().indexOf('.jpeg') !== -1 || s.toLowerCase().indexOf('.jpg') !== -1; }) || validPreviews2[validPreviews2.length - 1];
+                        stage.innerHTML =
+                            '<div class="dual-mockup-container">' +
+                            '<div style="flex:1.5">' +
+                            '<div style="font-family:var(--mono);font-size:8px;color:rgba(84,197,248,0.5);letter-spacing:2px;text-align:center;margin-bottom:6px">WEB</div>' +
+                            '<div class="viewer-browser">' +
+                            '<div class="viewer-browser-bar">' +
+                            '<div class="viewer-browser-dots"><div class="viewer-browser-dot mk-dot-r"></div><div class="viewer-browser-dot mk-dot-y"></div><div class="viewer-browser-dot mk-dot-g"></div></div>' +
+                            '<div class="viewer-browser-url">https://' + p.title.toLowerCase().replace(/\s+/g, '-') + '.vercel.app</div>' +
+                            '</div>' +
+                            '<div class="viewer-browser-scr"><img id="dualWebImg" src="' + webImg + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div>' +
+                            '<div class="viewer-reflect"></div>' +
+                            '</div></div>' +
+                            '<div style="flex:0.85">' +
+                            '<div style="font-family:var(--mono);font-size:8px;color:rgba(84,197,248,0.5);letter-spacing:2px;text-align:center;margin-bottom:6px">MOBILE</div>' +
+                            '<div class="viewer-phone viewer-phone-sm">' +
+                            '<div class="viewer-phone-scr"><img id="dualMobImg" src="' + mobImg + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div>' +
+                            '<div class="viewer-reflect"></div>' +
+                            '</div></div>' +
+                            '</div>';
+                    } else if (isWeb) {
                         stage.innerHTML =
                             '<div class="viewer-browser">' +
                             '<div class="viewer-browser-bar">' +
                             '<div class="viewer-browser-dots"><div class="viewer-browser-dot mk-dot-r"></div><div class="viewer-browser-dot mk-dot-y"></div><div class="viewer-browser-dot mk-dot-g"></div></div>' +
                             '<div class="viewer-browser-url">https://' + p.title.toLowerCase().replace(/\s+/g, '-') + '.dev</div>' +
                             '</div>' +
-                            '<div class="viewer-browser-scr"><img src="' + p.preview[0] + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>' +
+                            '<div class="viewer-browser-scr"><img src="' + p.preview[0] + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div>' +
                             '<div class="viewer-reflect"></div>' +
                             '</div>';
                     } else {
                         stage.innerHTML =
                             '<div class="viewer-phone">' +
-                            '<div class="viewer-phone-scr"><img src="' + p.preview[0] + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>' +
+                            '<div class="viewer-phone-scr"><img src="' + p.preview[0] + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;"></div>' +
                             '<div class="viewer-reflect"></div>' +
                             '</div>';
                     }
 
-                    // Add modal trigger to image itself
-                    stage.querySelector('img').onclick = function () {
-                        var fakeEl = document.createElement('div');
-                        fakeEl.dataset.type = p.type;
-                        fakeEl.dataset.num = p.num;
-                        fakeEl.dataset.title = p.title;
-                        fakeEl.dataset.desc = p.desc;
-                        fakeEl.dataset.tags = p.tags.join(',');
-                        fakeEl.dataset.preview = p.preview.join(',');
-                        fakeEl.dataset.links = JSON.stringify(p.links);
-                        if (window.openM) window.openM(fakeEl);
-                    };
+                    // Add modal trigger to image itself + fallback if the preview image fails to load
+                    stage.querySelectorAll('img').forEach(function (img) {
+                        img.onclick = function () { openProjectModal(idx); };
+                        img.onerror = function () {
+                            this.onerror = null;
+                            this.style.display = 'none';
+                            var ph = document.createElement('div');
+                            ph.className = 'preview-fallback';
+                            ph.textContent = '📱 PREVIEW UNAVAILABLE';
+                            this.parentNode.appendChild(ph);
+                        };
+                    });
 
                     // Telemetry location updater
                     var telemetryLocs = [
@@ -3055,17 +3771,35 @@
                 var p = PD[idx];
                 if (!p || p.preview.length < 2) return;
                 mockupSlideIdx = 0;
-                mockupSlideTimer = setInterval(function () {
-                    mockupSlideIdx = (mockupSlideIdx + 1) % p.preview.length;
-                    var img = stage.querySelector('img');
-                    if (img) {
-                        img.style.opacity = '0.5';
-                        setTimeout(function () {
-                            img.src = p.preview[mockupSlideIdx];
-                            img.style.opacity = '1';
-                        }, 150);
-                    }
-                }, 2600);
+
+                if (p.type === 'dual') {
+                    // Separate web and mobile images
+                    var webImgs = p.preview.filter(function (s) { return s.toLowerCase().indexOf('web') !== -1; });
+                    var mobImgs = p.preview.filter(function (s) { return s.toLowerCase().indexOf('mob') !== -1 || (s.toLowerCase().indexOf('.jpg') !== -1 && s.toLowerCase().indexOf('web') === -1); });
+                    if (!webImgs.length) webImgs = [p.preview[0]];
+                    if (!mobImgs.length) mobImgs = [p.preview[p.preview.length - 1]];
+                    var wi = 0, mi = 0;
+                    mockupSlideTimer = setInterval(function () {
+                        wi = (wi + 1) % webImgs.length;
+                        mi = (mi + 1) % mobImgs.length;
+                        var dw = document.getElementById('dualWebImg');
+                        var dm = document.getElementById('dualMobImg');
+                        if (dw) { dw.style.opacity = '0.4'; setTimeout(function () { dw.src = webImgs[wi]; dw.style.opacity = '1'; }, 150); }
+                        if (dm) { dm.style.opacity = '0.4'; setTimeout(function () { dm.src = mobImgs[mi]; dm.style.opacity = '1'; }, 150); }
+                    }, 2800);
+                } else {
+                    mockupSlideTimer = setInterval(function () {
+                        mockupSlideIdx = (mockupSlideIdx + 1) % p.preview.length;
+                        var img = stage.querySelector('img');
+                        if (img) {
+                            img.style.opacity = '0.5';
+                            setTimeout(function () {
+                                img.src = p.preview[mockupSlideIdx];
+                                img.style.opacity = '1';
+                            }, 150);
+                        }
+                    }, 2600);
+                }
             }
 
             // Default select first mission
@@ -3149,8 +3883,18 @@
         function goMSlide(i) {
             mIdx = (i + mImgs.length) % mImgs.length;
             var src = mImgs[mIdx].trim();
-            /* auto-detect: if filename contains 'web' show browser frame, else phone frame */
-            var isWeb = src.toLowerCase().indexOf('web') !== -1;
+            /* auto-detect by extension+name: web images → browser frame, mobile/app → phone frame */
+            var isWeb = src.toLowerCase().indexOf('web') !== -1 ||
+                src.toLowerCase().indexOf('.png') !== -1 && src.toLowerCase().indexOf('mob') === -1 &&
+                src.toLowerCase().indexOf('android') === -1;
+            /* For mixed dual projects, always use phone for mob/jpg screenshots */
+            var isMob = src.toLowerCase().indexOf('mob') !== -1 ||
+                (src.toLowerCase().indexOf('.jpg') !== -1 && src.toLowerCase().indexOf('web') === -1);
+            if (isMob) isWeb = false;
+
+            var dw = document.getElementById('mDualWrap');
+            if (dw) dw.style.display = 'none';
+
             if (isWeb) {
                 pw.style.display = 'none';
                 ww.style.display = 'block';
@@ -3168,7 +3912,9 @@
         document.addEventListener('keydown', function (e) { if (!ov.classList.contains('open')) return; if (e.key === 'ArrowRight') goMSlide(mIdx + 1); if (e.key === 'ArrowLeft') goMSlide(mIdx - 1); if (e.key === 'Escape') closeM(); });
         var mTx = 0; ov.addEventListener('touchstart', function (e) { mTx = e.touches[0].clientX; }, { passive: true }); ov.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - mTx; if (Math.abs(dx) > 40) { dx < 0 ? goMSlide(mIdx + 1) : goMSlide(mIdx - 1); } }, { passive: true });
         function openM(card) {
-            var t = card.dataset.type || 'app', isApp = (t === 'app' || t === 'design');
+            var t = card.dataset.type || 'app';
+            var isApp = (t === 'app' || t === 'design');
+            var isDual = (t === 'dual');
             document.getElementById('mNum').textContent = 'PROJECT_' + card.dataset.num;
             document.getElementById('mTitle').textContent = card.dataset.title || '';
             document.getElementById('mDesc').textContent = card.dataset.desc || '';
@@ -3176,16 +3922,36 @@
             var links = []; try { links = JSON.parse(card.dataset.links || '[]'); } catch (ex) { }
             document.getElementById('mActs').innerHTML = links.map(function (l) { return '<a href="' + l.url + '" target="_blank" class="mact' + (l.primary ? ' primary' : '') + '">' + l.label + '</a>'; }).join('');
             mImgs = (card.dataset.preview || '').split(',').filter(Boolean); mIdx = 0;
+            var dw = document.getElementById('mDualWrap');
+
             if (mImgs.length) {
                 var src0 = mImgs[0].trim();
-                var isWeb0 = src0.toLowerCase().indexOf('web') !== -1;
-                if (isApp && !isWeb0) { pw.style.display = 'flex'; ww.style.display = 'none'; si.src = src0; }
-                else { pw.style.display = 'none'; ww.style.display = 'block'; wi.src = src0; }
+                if (isDual) {
+                    /* Show dual layout: web screenshot + mobile screenshot */
+                    pw.style.display = 'none'; ww.style.display = 'none';
+                    var webImgs = mImgs.filter(function (s) { return s.toLowerCase().indexOf('web') !== -1; });
+                    var mobImgs = mImgs.filter(function (s) { return s.toLowerCase().indexOf('mob') !== -1 || (s.toLowerCase().indexOf('.jpg') !== -1 && s.toLowerCase().indexOf('web') === -1); });
+                    var dualWebSrc = webImgs[0] || src0;
+                    var dualMobSrc = mobImgs[0] || mImgs[mImgs.length - 1];
+                    document.getElementById('mDualWebImg').src = dualWebSrc;
+                    document.getElementById('mDualMobImg').src = dualMobSrc;
+                    if (dw) dw.style.display = 'flex';
+                } else {
+                    if (dw) dw.style.display = 'none';
+                    var isWeb0 = src0.toLowerCase().indexOf('web') !== -1;
+                    if (isApp && !isWeb0) { pw.style.display = 'flex'; ww.style.display = 'none'; si.src = src0; }
+                    else { pw.style.display = 'none'; ww.style.display = 'block'; wi.src = src0; }
+                }
                 ctrl.style.display = mImgs.length > 1 ? 'flex' : 'none';
                 cnt.textContent = '1 / ' + mImgs.length;
                 mDotsEl.innerHTML = mImgs.map(function (_, i) { return '<span class="mdot' + (i === 0 ? ' on' : '') + '" onclick="goMSlide(' + i + ')"></span>'; }).join('');
-            } else { ctrl.style.display = 'none'; mDotsEl.innerHTML = ''; }
-            var dw = document.getElementById('mDualWrap'); if (dw) dw.style.display = 'none'; ov.classList.add('open'); document.body.style.overflow = 'hidden';
+            } else {
+                ctrl.style.display = 'none';
+                mDotsEl.innerHTML = '';
+                if (dw) dw.style.display = 'none';
+            }
+            ov.classList.add('open');
+            document.body.style.overflow = 'hidden';
         }
         function closeM() { ov.classList.remove('open'); document.body.style.overflow = ''; var lbl = document.getElementById('hpLabel'); if (lbl) lbl.textContent = "shikhar's portfolio"; }
         document.querySelectorAll('.pcard').forEach(function (c) { c.addEventListener('click', function () { openM(c); }); });
