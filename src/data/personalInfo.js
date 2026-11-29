@@ -17,7 +17,7 @@ export const personalInfo = {
     ],
   },
   stats: [
-    { value: 9, suffix: "+", label: "projects shipped" },
+    { value: 9, suffix: "+", label: "projects built" },
     { value: 0, suffix: "", label: "users reached (waiting for a sponsor before launch)" },
     { value: 4.8, suffix: "+", label: "average project rating" },
   ],
