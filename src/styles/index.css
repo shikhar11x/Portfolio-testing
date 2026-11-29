@@ -339,9 +339,6 @@
   .projects-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
   .projects-arrow:focus-visible { outline-offset: 3px; }
 
-  .stat-card { padding: 1.2rem 1.25rem; border: 1px solid rgb(255 255 255 / 14%); border-radius: 1rem; background: linear-gradient(145deg, rgb(44 16 80 / 72%), rgb(44 16 80 / 34%)); backdrop-filter: blur(14px); }
-  .stat-card strong { font-size: clamp(2.5rem, 5vw, 4rem); }
-
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
     min-height: 50px; padding: 0 1.4rem; border-radius: 999px;

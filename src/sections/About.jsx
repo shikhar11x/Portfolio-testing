@@ -5,33 +5,6 @@ import useReducedMotion from "../hooks/useReducedMotion";
 import { personalInfo } from "../data/personalInfo";
 import SectionHeading from "../components/common/SectionHeading";
 
-function Stat({ value, suffix, label, reduced }) {
-  const num = useRef(null);
-  useGSAP(
-    () => {
-      if (reduced || value < 10) return; // tiny numbers just show, no count-up
-      const o = { v: 0 };
-      gsap.to(o, {
-        v: value,
-        duration: 1.6,
-        ease: "power2.out",
-        onUpdate: () => (num.current.textContent = Math.round(o.v)),
-        scrollTrigger: { trigger: num.current, start: "top 92%", once: true },
-      });
-    },
-    { scope: num, dependencies: [reduced] }
-  );
-  return (
-    <div data-reveal className="stat-card">
-      <strong className="display block text-[clamp(3rem,6vw,5rem)] text-lime tabular-nums">
-        <span ref={num}>{value}</span>
-        {suffix}
-      </strong>
-      <span className="text-mute">{label}</span>
-    </div>
-  );
-}
-
 export default function About() {
   const root = useRef(null);
   const reduced = useReducedMotion();
@@ -72,13 +45,6 @@ export default function About() {
             ))}
           </div>
         </div>
-        {personalInfo.stats?.length > 0 && (
-        <div className="mt-16 grid gap-4 sm:grid-cols-3">
-          {personalInfo.stats.map((s) => (
-            <Stat key={s.label} {...s} reduced={reduced} />
-          ))}
-        </div>
-        )}
       </div>
     </section>
   );

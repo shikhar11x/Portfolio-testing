@@ -16,11 +16,6 @@ export const personalInfo = {
       "My work spans Flutter and Dart, Firebase, Supabase, REST APIs, and app experiences built for real users. I enjoy taking an idea from a clear design through to a dependable release.",
     ],
   },
-  stats: [
-    { value: 9, suffix: "+", label: "projects built" },
-    { value: 0, suffix: "", label: "users reached (waiting for a sponsor before launch)" },
-    { value: 4.8, suffix: "+", label: "average project rating" },
-  ],
   email: "",
   website: "https://www.shikhar-xi.me/",
   linkedin: "https://www.linkedin.com/in/shikhar11x/",
