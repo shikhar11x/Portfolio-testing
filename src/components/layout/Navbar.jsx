@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { navigation } from "../../data/navigation";
 import { personalInfo } from "../../data/personalInfo";
 import { scrollToTarget, stopScroll, startScroll } from "../../animations/smoothScroll";
+import profileImage from "../../../favicon.png";
 
 export default function Navbar({ ready }) {
   const [open, setOpen] = useState(false);
@@ -55,7 +56,7 @@ export default function Navbar({ ready }) {
       />
       <nav aria-label="Primary" className={`nav-shell flex h-14 items-center justify-between ${open ? "menu-open" : ""}`}>
         <a href="#hero" onClick={(e) => go(e, "#hero")} aria-label={`${personalInfo.name}, back to top`} className="nav-brand">
-          <img src="/favicon.png" alt="" width="36" height="36" />
+          <img src={profileImage} alt="" width="36" height="36" />
           <span>{personalInfo.name}</span>
         </a>
 

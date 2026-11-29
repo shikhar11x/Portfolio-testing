@@ -5,7 +5,7 @@ const screenshotUrls = import.meta.glob("../../preview/**/*.{png,jpg,jpeg}", {
 });
 
 const screenshotUrl = (path) =>
-  screenshotUrls[`/${path}`] ?? `/${path}`;
+  screenshotUrls[`../../${path}`] ?? screenshotUrls[`/${path}`] ?? `/${path}`;
 
 const sourceProjects = [
   {
